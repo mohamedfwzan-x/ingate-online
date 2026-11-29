@@ -11,5 +11,5 @@ Supabase project: ingate-online (https://uuxwnjmikcfxdteqzaek.supabase.co) — d
     vercel env add ACCESS_CODE production            # the code your team types once per device
     vercel --prod
 
-Never put the service_role key in index.html or commit it to GitHub.
+Never put the service_role key in index.html or commit it to GitHub. 
 Note: Vercel limits one request to ~4.5 MB.
