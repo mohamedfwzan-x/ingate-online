@@ -5,7 +5,7 @@ Supabase project: ingate-online (https://uuxwnjmikcfxdteqzaek.supabase.co) — d
 ## Deploy (2 minutes, from this folder)
     npm i -g vercel
     vercel login
-    vercel link
+    vercel link 
     vercel env add SUPABASE_URL production            # https://uuxwnjmikcfxdteqzaek.supabase.co
     vercel env add SUPABASE_SERVICE_ROLE_KEY production   # Supabase > Project Settings > API Keys > service_role (secret)
     vercel env add ACCESS_CODE production            # the code your team types once per device
