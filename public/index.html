@@ -2522,7 +2522,7 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
         clearTimeout(secretTapTimer);
         if(secretTapCount >= 10){
           secretTapCount = 0;
-          if(typeof window.__openDevTool === 'function') window.__openDevTool();
+          if(typeof window.__askAdminPw === 'function' && typeof window.__openDevTool === 'function') window.__askAdminPw(window.__openDevTool);
           return;
         }
         secretTapTimer = setTimeout(function(){ secretTapCount = 0; }, 2500);
@@ -2902,7 +2902,7 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
 <!-- Data Archive Edit: password -->
 <div class="confirm-overlay" id="adminPwOverlay">
   <div class="confirm-box">
-    <p class="confirm-title">Data Archive Edit</p>
+    <p class="confirm-title">🔒 Admin Access</p>
     <p class="confirm-msg">Enter the admin password.</p>
     <input type="password" class="archive-name-input" id="adminPwInput" autocomplete="off" placeholder="Password">
     <p class="confirm-msg" id="adminPwError" style="display:none; color:#ff6b6b; margin:-6px 0 12px;">Wrong password.</p>
@@ -16002,9 +16002,11 @@ module.exports = QRCode;
     if(ev) loadArchivedFull(ev);
   });
   btnArchiveOpen.addEventListener('click', function(){
-    setArchiveEditing(false);
-    renderArchive();
-    showScreen('archive');
+    openAdminPw(function(){
+      setArchiveEditing(false);
+      renderArchive();
+      showScreen('archive');
+    });
   });
   btnArchiveBack.addEventListener('click', function(){ showScreen('open'); });
 
@@ -16043,6 +16045,7 @@ module.exports = QRCode;
     showOverlay(adminPwOverlay);
     setTimeout(function(){ try{ adminPwInput.focus(); }catch(e){} }, 60);
   }
+  window.__askAdminPw = openAdminPw;
   function submitAdminPw(){
     if(adminPwInput.value === ARCHIVE_EDIT_PW){
       adminPwOverlay.classList.remove('show');
