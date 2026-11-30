@@ -1,14 +1,10 @@
 {
   "outputDirectory": "public",
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 30
-    }
-  },
+  "functions": { "api/index.js": { "maxDuration": 30 } },
   "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "/api/index?p=:path*"
-    }
+    { "source": "/api/:path*", "destination": "/api/index?p=:path*" }
+  ],
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 6 * * *" }
   ]
 }
