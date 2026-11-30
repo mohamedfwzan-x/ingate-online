@@ -2254,7 +2254,7 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
 </style>
 </head>
 <body>
-<div id="pw-gate" class="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
+<div id="pw-gate" style="display:none !important" class="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
   <div class="pw-card" id="pw-card">
     <div class="pw-icon">🔒</div>
     <h2 class="pw-title">Enter Password</h2>
@@ -2264,7 +2264,7 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
     <button id="pw-submit" class="pw-submit" type="button">Unlock</button>
   </div>
 </div>
-<div id="pw-admin-panel" class="pw-admin-panel" role="dialog" aria-modal="true" aria-label="Change password">
+<div id="pw-admin-panel" style="display:none !important" class="pw-admin-panel" role="dialog" aria-modal="true" aria-label="Change password">
   <div class="pw-card">
     <div class="pw-icon">🛠️</div>
     <h2 class="pw-title">Change Password</h2>
@@ -2320,9 +2320,8 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
 
     // If this browser already unlocked the app before, skip the gate
     // entirely on refresh/next visit instead of asking again.
-    if(isRemembered()){
-      unlock(false);
-    }
+    // First (in-page) password removed: the server access code is the only password.
+    unlock(false);
 
     function tryUnlock(){
       var val = input.value;
