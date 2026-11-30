@@ -100,6 +100,11 @@ module.exports = async (req, res) => {
     const body = await readBody(req);
 
     if (req.method === 'GET' && apiPath === '/health') return send(res, 200, { ok: true });
+    if (req.method === 'GET' && apiPath === '/keepalive') {
+      /* daily ping (Vercel Cron) - does a tiny database read so Supabase free plan never pauses; returns no data */
+      await getRev();
+      return send(res, 200, { ok: true, alive: true });
+    }
     if (!authorised(req)) return send(res, 401, { error: 'access code required' });
 
     if (req.method === 'GET' && apiPath === '/sync') {
