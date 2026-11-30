@@ -71,12 +71,27 @@ async function withRetry(fn) {
   throw new Error('busy');
 }
 
+async function readBody(req) {
+  let b = req.body;
+  if (b && typeof b === 'object' && !Buffer.isBuffer(b)) return b;
+  if (Buffer.isBuffer(b)) b = b.toString('utf8');
+  if (typeof b === 'string' && b.length) { try { return JSON.parse(b); } catch (e) { return {}; } }
+  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'DELETE') return {};
+  // body not pre-parsed: read the raw stream
+  try {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const raw = Buffer.concat(chunks).toString('utf8');
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     const p = url.pathname.replace(/\/+$/, '');
     const apiPath = p.slice(p.indexOf('/api/') + 4);
-    const body = (req.body && typeof req.body === 'object') ? req.body : {};
+    const body = await readBody(req);
 
     if (req.method === 'GET' && apiPath === '/health') return send(res, 200, { ok: true });
     if (!authorised(req)) return send(res, 401, { error: 'access code required' });
@@ -107,7 +122,7 @@ module.exports = async (req, res) => {
           const isNew = !found;
           let ev = found ? found.ev : null;
           if (isNew) {
-            if (!validGuests(body.guests)) return { code: 400, obj: { error: 'guests required' } };
+            if (!validGuests(body.guests)) return { code: 400, obj: { error: 'guests required', got: Object.keys(body || {}) } };
             ev = { id, name: '', createdAt: Date.now(), updatedAt: Date.now(), sourceFile: '', rev: 0, guests: { guests: {}, order: [] }, log: [] };
           }
           if (typeof body.name === 'string') {
@@ -182,7 +197,7 @@ module.exports = async (req, res) => {
 
     return send(res, 404, { error: 'not found' });
   } catch (e) {
-    console.error(e);
-    return send(res, 500, { error: 'server error' });
+    console.error('API error', req.method, req.url, e && e.stack || e);
+    return send(res, 500, { error: 'server error', detail: String(e && e.message || e).slice(0, 300) });
   }
 };
