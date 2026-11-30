@@ -1021,8 +1021,11 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
     transform:translateX(-50%);
     width:54.3%;
     height:16%;
-    z-index:1;
-    pointer-events:none;
+    z-index:5;
+    pointer-events:auto;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
   }
   .home-reveal-logo img{
     width:100%;
@@ -2506,7 +2509,7 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
       function openPanel(){ wrap.classList.add('open'); }
       function closePanel(){ wrap.classList.remove('open'); swatches.forEach(function(s){ s.classList.remove('preview'); }); }
 
-      /* Hidden admin entry point: 10 plain taps on the handle within ~2.5s
+      /* Hidden admin entry point: 10 plain taps on the InGate logo within ~2.5s
          of each other opens the Excel -> JSON converter tool (defined in
          the main app script, exposed as window.__openDevTool since this
          script runs in its own separate closure). A drag-to-change-theme
@@ -2524,6 +2527,11 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
         }
         secretTapTimer = setTimeout(function(){ secretTapCount = 0; }, 2500);
       }
+      /* 10 quick taps on the InGate logo (home screen) open the converter tool */
+      document.addEventListener('click', function(e){
+        var t = e.target;
+        if(t && t.closest && t.closest('.home-reveal-logo')) registerSecretTap();
+      });
 
       /* ---------- Hold-to-scroll on the Attendance log ----------
          Only active on the log screen AND only when its cards overflow the
@@ -2680,7 +2688,6 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
         } else if(!moved){
           // plain tap on the handle: just toggle the panel open/closed
           if(wrap.classList.contains('open')) closePanel(); else openPanel();
-          registerSecretTap();
         }
       });
       window.addEventListener('pointercancel', abortDrag);
