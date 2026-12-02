@@ -15842,7 +15842,17 @@ module.exports = QRCode;
   }
   function adoptGuestList(result, fileBase){
     var existing = findArchivedByName(fileBase);
-    if(!existing){ applyGuestList(result, fileBase, false); return; }
+    if(!existing){
+      if(currentEvent){
+        /* different file name while another event is running: always add it as a NEW event */
+        guests = result.guests; guestOrder = result.order;
+        applyGuestList(result, fileBase, true);
+        toast('New event added: ' + fileBase);
+      } else {
+        applyGuestList(result, fileBase, false);
+      }
+      return;
+    }
     confirmSameName(existing,
       function(){ updateExistingEvent(existing, result); },
       function(){
