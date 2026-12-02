@@ -16002,11 +16002,9 @@ module.exports = QRCode;
     if(ev) loadArchivedFull(ev);
   });
   btnArchiveOpen.addEventListener('click', function(){
-    openAdminPw(function(){
-      setArchiveEditing(false);
-      renderArchive();
-      showScreen('archive');
-    });
+    setArchiveEditing(false);
+    renderArchive();
+    showScreen('archive');
   });
   btnArchiveBack.addEventListener('click', function(){ showScreen('open'); });
 
