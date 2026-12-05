@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Xceed 25th Anniversary — Check-In</title>
+<title>InGate - Your Door to Every Event</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&family=Montserrat:wght@700&display=swap');
   :root{
@@ -2254,9 +2254,117 @@ html[data-theme="sapphire"] #screen-open .scan-btn-main:active,
   html[data-theme="sapphire"] .archive-guest-row{ color:#0a2472; background:rgba(238,246,254,0.9); border-color:rgba(15,60,130,0.15); }
   html[data-theme="sapphire"] .archive-guest-select{ background:#ffffff; }
   .archive-empty-note{ font-size:12px; opacity:0.7; text-align:center; padding:12px 0; }
+
+  /* ---- Liquid glass cards (lens-bent edges + bright rim) ---- */
+  html .card, html .detail-card, html .archive-item, html .log-item, html .stat-pill{
+    background:linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)), var(--panel);
+    border:1px solid rgba(255,255,255,0.30);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255,255,255,0.55),
+      inset 0 -1px 1px rgba(255,255,255,0.18),
+      inset 0 0 18px rgba(255,255,255,0.08),
+      0 10px 28px rgba(0,0,0,0.30);
+  }
+  html .card, html .detail-card, html .archive-item{
+    -webkit-backdrop-filter:blur(10px) saturate(1.5) brightness(1.08);
+    backdrop-filter:blur(10px) saturate(1.5) brightness(1.08);
+  }
+  /* Chrome / Edge / Android: real lens refraction on the main cards */
+  html.lg-refract .card, html.lg-refract .detail-card{
+    -webkit-backdrop-filter:url(#lg-refract) blur(1.5px) saturate(1.4) brightness(1.06);
+    backdrop-filter:url(#lg-refract) blur(1.5px) saturate(1.4) brightness(1.06);
+  }
+  html.lg-refract .log-item, html.lg-refract .archive-item{
+    -webkit-backdrop-filter:url(#lg-refract-lite) blur(1.5px) saturate(1.4) brightness(1.06);
+    backdrop-filter:url(#lg-refract-lite) blur(1.5px) saturate(1.4) brightness(1.06);
+  }
+
+  /* ---- Liquid glass v2: thick bevelled rim + specular highlight (works on smooth backgrounds) ---- */
+  html:not(.lg-none) .log-item, html:not(.lg-none) .archive-item{
+    position:relative;
+    isolation:isolate;
+    background:linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01) 55%, rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.14);
+    box-shadow:
+      inset 4px 4px 10px -3px rgba(255,255,255,0.42),
+      inset -4px -4px 10px -3px rgba(255,255,255,0.24),
+      inset 0 0 22px rgba(255,255,255,0.05),
+      0 14px 28px rgba(0,0,0,0.30);
+  }
+  html:not(.lg-none) .log-item::before, html:not(.lg-none) .archive-item::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:inherit;
+    padding:1.6px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.10) 26%, rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.70));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events:none;
+    z-index:2;
+  }
+  html:not(.lg-none) .log-item::after, html:not(.lg-none) .archive-item::after{
+    content:"";
+    position:absolute; left:2px; right:2px; top:2px; height:46%;
+    border-radius:12px 12px 100% 100% / 12px 12px 55% 55%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0) 90%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---- Liquid glass v3: clear, see-through body (small blur, lifted brightness) ---- */
+  html:not(.lg-none) .card, html:not(.lg-none) .detail-card,
+  html:not(.lg-none) .log-item, html:not(.lg-none) .archive-item{
+    -webkit-backdrop-filter:blur(2px) saturate(1.8) brightness(1.12);
+    backdrop-filter:blur(2px) saturate(1.8) brightness(1.12);
+  }
+  html.lg-refract:not(.lg-none) .card, html.lg-refract:not(.lg-none) .detail-card{
+    -webkit-backdrop-filter:url(#lg-refract) blur(1px) saturate(1.8) brightness(1.12);
+    backdrop-filter:url(#lg-refract) blur(1px) saturate(1.8) brightness(1.12);
+  }
+  html.lg-refract:not(.lg-none) .log-item, html.lg-refract:not(.lg-none) .archive-item{
+    -webkit-backdrop-filter:url(#lg-refract-lite) blur(1px) saturate(1.8) brightness(1.12);
+    backdrop-filter:url(#lg-refract-lite) blur(1px) saturate(1.8) brightness(1.12);
+  }
 </style>
 </head>
 <body>
+<script>
+/* enable lens refraction only on Chromium browsers (others use the frosted fallback) */
+(function(){ try{ if(/Chrome\/\d+/.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent) || /Edg\/|OPR\//.test(navigator.userAgent)){ document.documentElement.classList.add('lg-refract'); } }catch(e){} })();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#000" result="bk"/>
+<feFlood x="5%" y="9%" width="90%" height="82%" flood-color="#fff" result="wh"/>
+<feMerge result="box"><feMergeNode in="bk"/><feMergeNode in="wh"/></feMerge>
+<feGaussianBlur in="box" stdDeviation="16" result="field"/>
+<feConvolveMatrix in="field" order="3" kernelMatrix="-2.6 0 2.6 -5.2 0 5.2 -2.6 0 2.6" divisor="1" bias="0.5" targetX="1" targetY="1" edgeMode="duplicate" preserveAlpha="true" result="gx"/>
+<feConvolveMatrix in="field" order="3" kernelMatrix="-2.6 -5.2 -2.6 0 0 0 2.6 5.2 2.6" divisor="1" bias="0.5" targetX="1" targetY="1" edgeMode="duplicate" preserveAlpha="true" result="gy"/>
+<feColorMatrix in="gx" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gxr"/>
+<feColorMatrix in="gy" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gyg"/>
+<feComposite in="gxr" in2="gyg" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="map"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="70" xChannelSelector="R" yChannelSelector="G" result="dR"/>
+<feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="80" xChannelSelector="R" yChannelSelector="G" result="dG"/>
+<feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="90" xChannelSelector="R" yChannelSelector="G" result="dB"/>
+<feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+<feBlend in="r" in2="g" mode="screen" result="rg"/>
+<feBlend in="rg" in2="b" mode="screen"/>
+</filter><filter id="lg-refract-lite" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#000" result="bk"/>
+<feFlood x="5%" y="9%" width="90%" height="82%" flood-color="#fff" result="wh"/>
+<feMerge result="box"><feMergeNode in="bk"/><feMergeNode in="wh"/></feMerge>
+<feGaussianBlur in="box" stdDeviation="16" result="field"/>
+<feConvolveMatrix in="field" order="3" kernelMatrix="-2.6 0 2.6 -5.2 0 5.2 -2.6 0 2.6" divisor="1" bias="0.5" targetX="1" targetY="1" edgeMode="duplicate" preserveAlpha="true" result="gx"/>
+<feConvolveMatrix in="field" order="3" kernelMatrix="-2.6 -5.2 -2.6 0 0 0 2.6 5.2 2.6" divisor="1" bias="0.5" targetX="1" targetY="1" edgeMode="duplicate" preserveAlpha="true" result="gy"/>
+<feColorMatrix in="gx" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gxr"/>
+<feColorMatrix in="gy" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gyg"/>
+<feComposite in="gxr" in2="gyg" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="map"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="76" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+
 <div id="pw-gate" style="display:none !important" class="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
   <div class="pw-card" id="pw-card">
     <div class="pw-icon">🔒</div>
