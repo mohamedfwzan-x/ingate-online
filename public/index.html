@@ -3,7 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>InGate - Your Door to Every Event</title>
+<title>𝗜𝗻𝗚𝗮𝘁𝗲 - Your Event, Your Gate</title>
+<script>
+/* Scrolling tab title: bold "InGate" (Unicode bold letters) + slogan, rotating like a marquee */
+(function(){
+  try{
+    var chars = Array.from("𝗜𝗻𝗚𝗮𝘁𝗲 - Your Event, Your Gate   \u2022   "), i = 0;
+    function tick(){
+      document.title = chars.slice(i).concat(chars.slice(0, i)).join('');
+      i = (i + 1) % chars.length;
+    }
+    tick();
+    setInterval(tick, 400);
+  }catch(e){}
+})();
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&family=Montserrat:wght@700&display=swap');
   :root{
